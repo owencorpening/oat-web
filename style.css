@@ -68,6 +68,7 @@ main>*:nth-child(3){animation-delay:.16s}
 @media (max-width:24rem){.thumb{width:56px;height:56px}.list li.has-thumb{gap:.7rem}}
 @media (orientation:landscape) and (max-height:500px){.cover img,.hero img{max-height:55vh}}
 .also{font:.95rem/1.4 system-ui,sans-serif}
+.banner{margin:1rem 0 0}.banner img{display:block;width:100%;height:auto}
 .hero{margin:1.25rem 0 0;border-radius:4px;overflow:hidden}
 .hero img{display:block;width:100%;aspect-ratio:2.15/1;object-fit:cover;object-position:center 45%}
 .sig{display:block;color:var(--ink);font-style:italic;font-family:Georgia,"Times New Roman",serif}
