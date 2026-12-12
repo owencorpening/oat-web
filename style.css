@@ -93,6 +93,26 @@ main>*:nth-child(3){animation-delay:.16s}
 .signup button:active{transform:translateY(3px);box-shadow:0 0 0 var(--edge)}
 .signup input:focus-visible,.signup button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 footer .signup{margin:0 0 1rem}
+.comments{margin:2.5rem 0 0;font:.95rem/1.55 system-ui,sans-serif;color:var(--ink)}
+.comments h2{margin:0 0 .75rem;font:600 1.15rem/1.3 system-ui,sans-serif;color:var(--granite)}
+.comments-empty{color:var(--quiet);margin:0 0 1rem}
+.comments-items{list-style:none;margin:0 0 1.5rem;padding:0}
+.comments-items li{padding:.75rem 0;border-top:1px solid var(--line)}
+.comments-by{margin:0 0 .25rem;color:var(--quiet);font-size:.85rem}
+.comments-by b{color:var(--ink)}
+.comments-body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.comments-form{display:grid;gap:.35rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:4px;background:var(--band)}
+.comments-form label{font-weight:600;color:var(--granite);margin-top:.35rem}
+.comments-form .opt{font-weight:400;color:var(--quiet)}
+.comments-form input,.comments-form textarea{min-height:44px;padding:.5rem .75rem;border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--ink);font:1rem/1.45 system-ui,sans-serif}
+.comments-form textarea{resize:vertical}
+.comments-check{min-height:0;margin-top:.5rem}
+.comments-form button{justify-self:start;margin-top:.5rem;min-height:44px;padding:0 1.25rem;border:2px solid var(--brass);border-radius:6px;background:var(--band);color:var(--granite);font:600 1rem/1 system-ui,sans-serif;box-shadow:0 3px 0 var(--edge);cursor:pointer}
+.comments-form button:hover{background:var(--press)}
+.comments-form button:disabled{opacity:.6;cursor:default}
+.comments-form input:focus-visible,.comments-form textarea:focus-visible,.comments-form button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.comments-msg{margin:.25rem 0 0;min-height:1.2em;color:var(--granite)}
+.comments-msg.bad{color:#b42318}
 footer .links{display:block;margin-top:.5rem}
 footer .links a{color:var(--quiet)}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
