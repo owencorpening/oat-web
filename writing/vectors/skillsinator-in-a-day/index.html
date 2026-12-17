@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://owensappliedthinking.goatcounter.com; connect-src 'self' https://owensappliedthinking.goatcounter.com https://oat-comments.owencorpening.workers.dev; frame-src https://challenges.cloudflare.com; media-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From cumbersome to shipped: building Skillsinator in a day · Owen's Applied Thinking</title>
+<meta name="description" content="Installing a Claude skill was all totally cumbersome, so I built Skillsinator in a day: a skill and a VS Code extension that find, review and install skills, including into claude.ai.">
+<link rel="canonical" href="https://owensappliedthinking.com/writing/vectors/skillsinator-in-a-day/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Owen's Applied Thinking">
+<meta property="og:title" content="From cumbersome to shipped: building Skillsinator in a day">
+<meta property="og:description" content="Installing a Claude skill was all totally cumbersome, so I built Skillsinator in a day: a skill and a VS Code extension that find, review and install skills, including into claude.ai.">
+<meta property="og:url" content="https://owensappliedthinking.com/writing/vectors/skillsinator-in-a-day/">
+<meta property="og:image" content="https://owensappliedthinking.com/assets/10e94c155ad7e923.gif">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../../style.css?v=2a0d7c89c8">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../../brand/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"From cumbersome to shipped: building Skillsinator in a day","datePublished":"2026-12-16","author":{"@type":"Person","name":"Owen Corpening","url":"https://owensappliedthinking.com/about/"},"publisher":{"@type":"Person","name":"Owen Corpening"},"mainEntityOfPage":"https://owensappliedthinking.com/writing/vectors/skillsinator-in-a-day/","image":"https://owensappliedthinking.com/assets/10e94c155ad7e923.gif","description":"Installing a Claude skill was all totally cumbersome, so I built Skillsinator in a day: a skill and a VS Code extension that find, review and install skills, including into claude.ai."}</script>
+</head>
+<body>
+<header><a class="home" href="../../../"><span class="mark"><img src="../../../brand/oat-mark.png" alt="OAT" width="100" height="40"></span><span class="name">Owen's Applied Thinking</span></a><nav aria-label="Site"><a href="../../../writing/" aria-current="true">Writing</a><a href="../../../tools/">Free tools</a><a href="../../../products/">Products</a><a href="../../../about/">About</a></nav></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../../">OAT</a><span class="sep" aria-hidden="true">›</span><a href="../../">Writing</a><span class="sep" aria-hidden="true">›</span><a href="../">Vectors</a></nav>
+<main>
+<article>
+<h1>From cumbersome to shipped: building Skillsinator in a day</h1>
+<p class="meta">December 16, 2026 · <a href="../">Vectors</a></p>
+<nav class="pager-top" aria-label="Previous and next"><a class="next" href="../already-doing-it/" title="They've Already Been Doing It">Next →</a></nav>
+<p>One morning I came across too many Youtube videos about Claude Skills, and I realized: I have no idea what a ‘Claude skill’ is, don’t know whether I have any skills already, why I would want them or what they are good for?</p>
+<p>I have always thought I had skills.</p>
+<p>A skill is like an instruction manual Claude reads when a task calls for it.</p>
+<p>I tried to install a Claude skill, Impeccable, a design skill by Paul Bakaus. Installing it meant opening a terminal and typing <code>npx skills add pbakaus/impeccable --skill impeccable --agent claude-code -g</code>, after working out what a project folder was, whether I had a <code>.claude/skills</code> folder, and what <code>-g</code> meant. I asked Claude for baby steps and got them, but my verdict was: <em><strong>all totally cumbersome</strong></em>.</p>
+<p>So I asked the obvious next question. Is there a market for a wizard to help with this? Something like the old Microsoft installers: Next, Next, Next, Finish.</p>
+<figure>
+  <img src="../../../assets/10e94c155ad7e923.gif" width="700" alt="A claude.ai chat: typing /skillsinator, searching for Impeccable, picking it from a list, reviewing its scripts, saving it, and seeing it listed as New under Skills" height="394">
+  <figcaption>The finished tool: Skillsinator finding, reviewing and saving a skill in one claude.ai chat.</figcaption>
+</figure><h2>A young ecosystem that grew fast</h2>
+<p>Skills launched in October 2025 and became an open standard used by more than 70 AI tools. Vercel’s skills.sh directory passed a million of them in seven months (<a href="https://vercel.com/blog/state-of-agent-skills">Vercel</a>), but most get almost no use, and in August 2026 researchers found trojanized skills that had reached 1.7 million installs (<a href="https://ecosistemastartup.com/vercel-skills-sh-alcanza-1-millon-de-agent-skills/">Ecosistema Startup</a>). Finding a good skill is hard, and installing one blind is risky.</p>
+<h2>Wizard Version one: a skill that installs skills</h2>
+<p>The first version was itself a skill: a menu in the chat that lists what you have, searches for new skills, shows details, and runs the install command after you say yes. The point was simple. Nobody should have to type a repo name and a string of flags.</p>
+<p>Naming took a detour. “Skill wizard” was my first choice, but a quick search found several GitHub repos already using it. I settled on Skillsinator, in a public repo called <code>oat-skills</code>, credited to OAT, Owen’s Applied Thinking.</p>
+<p>That first version only worked in Claude Code, the coding tool, because installing meant running a command on my computer. It seemed like the obvious place to start. It turned out to be the smallest audience.</p>
+<h2>The turn: where the users actually are</h2>
+<p>The plan changed when I asked who uses what. Anthropic doesn’t publish user counts, and outside estimates disagree, but one breakdown put Claude on the web and desktop at about 176 million monthly users against 11.3 million for Claude Code (<a href="https://firstpagesage.com/?p=40061">First Page Sage</a>). Every source pointed the same way: claude.ai users outnumber Claude Code users roughly ten to one or more.</p>
+<p>And skills work differently there. Claude Code reads them from folders on your computer, while claude.ai keeps them in your Claude account, where the <code>npx</code> command can’t reach. A claude.ai user who wants a skill has to download it, zip it and upload it by hand.</p>
+<p>I assumed that upload step was the wall. It wasn’t. In a claude.ai chat, Claude can package a skill and hand it to you as a file, or as a card you save with one click.</p>
+<h2>The proof: Impeccable, installed from a chat</h2>
+<p>Before building anything for claude.ai, Claude and I tried a claude.ai install by hand with Impeccable. In one chat, Claude downloaded Impeccable from Paul Bakaus’s GitHub repo, read its scripts (one downloads an extra program when Impeccable runs, which is worth knowing before you install), and packaged Impeccable as a file. I saved that file from the chat, and in a new chat Impeccable worked.</p>
+<figure>
+  <img src="../../../assets/2e33f467ea7cf8a2.png" width="700" alt="claude.ai's Explore page, Plugins tab, filtered to Skills: under Your plugins, Impeccable and Skillsinator are listed with a New tag" height="378">
+  <figcaption>Where to find your skills in claude.ai: Explore, then Plugins, then Skills.</figcaption>
+</figure><p>That test settled the design: Skillsinator got a claude.ai mode that does those same steps for you.</p>
+<h2>Where Skillsinator stands</h2>
+<p>Skillsinator is the only outside tool I found that installs a skill into claude.ai from a chat. It also reads a skill’s files before installing and tells you whether it runs scripts, downloads programs or installs hooks, which few rivals do.</p>
+<p>In claude.ai, using the Skillsinator skill is mostly text: a numbered menu in the chat. I wanted something graphical, so I had Claude Code build a VS Code extension, OAT Skillsinator, with a full point-and-click interface: it shows every skill you have installed, shows the security checks skills.sh has run on each skill, and installs skills into whichever AI coding tools you use, such as Claude Code, Cursor or Codex. The extension went live on the VS Code Marketplace and Open VSX the next morning.</p>
+<p>One thing the extension can’t do is reach into claude.ai. The extension runs on your computer, so it can install skills into the AI coding tools there, including the Skillsinator skill for Claude Code. But claude.ai keeps skills in your online account, and only claude.ai can add them: from its Upload plugin page, or from a chat. That creates a chicken-and-egg step. The first skill, Skillsinator itself, has to be uploaded to claude.ai by hand. After that, the Skillsinator skill can bring in other skills from a chat. Version 0.2.0 of the VS Code extension makes that first step easier: its Package for claude.ai button turns any skill, Skillsinator included, into a zip ready for claude.ai’s Upload plugin page.</p>
+<p>There’s plenty of competition. Vercel’s <code>skills</code> command and about 90 VS Code extensions already search and install skills for AI coding tools, and claude.ai has its own skills directory and plugin marketplaces. Skillsinator’s niche is narrow, and Anthropic could close it at any time. claude.ai’s own upload page warns that Anthropic doesn’t control what plugins do, so reading a skill’s files first still matters. The full, sourced comparison of competing tools is in <a href="https://github.com/owencorpening/oat-skills/blob/master/docs/competitors.md">competitors.md</a>.</p>
+<h2>What a day of building with AI looks like</h2>
+<p>The work split cleanly. Claude in the chat did research, design and drafts; Claude Code did the repo, the extension and the publishing; I decided what to build and what to believe. Two habits paid off: testing the risky part by hand first, and checking the user numbers before picking an audience.</p>
+<h2>Try it</h2>
+<p>Both are free.</p>
+<ul>
+<li><strong>The Skillsinator skill</strong>, for claude.ai and Claude Code: <a href="https://github.com/owencorpening/oat-skills">github.com/owencorpening/oat-skills</a>. In claude.ai, download <code>skillsinator.zip</code> from the <a href="https://github.com/owencorpening/oat-skills/releases/latest">latest release</a>, then open Explore, choose Plugins, click Add, choose Upload plugin, and pick the file. In Claude Code, install it with <code>npx skills add owencorpening/oat-skills --skill skillsinator --agent claude-code -g</code>, then type <code>/skillsinator</code> in a new session.</li>
+<li><strong>OAT Skillsinator for VS Code:</strong> search “OAT Skillsinator” in the Extensions view, or get it from the <a href="https://marketplace.visualstudio.com/items?itemName=owencorpening.oat-skillsinator">VS Code Marketplace</a> or <a href="https://open-vsx.org/extension/owencorpening/oat-skillsinator">Open VSX</a> for VSCodium, Cursor and Windsurf.</li>
+</ul>
+<figure>
+  <img src="../../../assets/1326fefad2171c3c.gif" width="700" alt="claude.ai's Explore page: Add, Upload plugin, skillsinator.zip chosen, Upload, and the message that Skillsinator is added and ready to use" height="394">
+  <figcaption>Adding Skillsinator to claude.ai: Explore, Plugins, Add, Upload plugin.</figcaption>
+</figure><p>Whatever you install with them, read what a skill does before you let it run.</p>
+<img src="../../../assets/4d4b7dcc4f4e4733.png" width="400" style="display:block" alt="Owen's Applied Thinking" height="267"><p><em>If my work is useful to you, you can <a href="https://buymeacoffee.com/owencorpening">buy me a coffee</a>.</em></p>
+
+</article>
+<section class="signup" aria-labelledby="signup-article-h">
+<h2 id="signup-article-h">Join the Newsletter</h2>
+<p>New pieces on water, engineering history and the tools I build, when they're published.</p>
+<form action="https://app.kit.com/forms/10310461/subscriptions" method="post"><label class="visually-hidden" for="signup-article-email">Email address</label><input id="signup-article-email" type="email" name="email_address" placeholder="Email address" autocomplete="email" required><button type="submit">Subscribe</button></form>
+</section>
+<section class="comments" id="comments" aria-labelledby="comments-h" data-api="https://oat-comments.owencorpening.workers.dev" data-slug="writing/vectors/skillsinator-in-a-day" data-sitekey="0x4AAAAAAGrt7d2Yak8QVS57">
+<h2 id="comments-h">Comments</h2>
+<div class="comments-list" aria-live="polite"><p class="comments-empty">Loading comments…</p></div>
+<noscript><p class="comments-empty">Comments need JavaScript.</p></noscript>
+<form class="comments-form" hidden novalidate>
+<label for="comments-name">Name</label>
+<input id="comments-name" name="name" maxlength="60" autocomplete="name" required>
+<label for="comments-email">Email <span class="opt">(optional, never shown)</span></label>
+<input id="comments-email" name="email" type="email" maxlength="254" autocomplete="email">
+<label for="comments-body">Comment</label>
+<textarea id="comments-body" name="body" maxlength="2000" rows="5" required></textarea>
+<div class="comments-check"></div>
+<button type="submit">Post</button>
+<p class="comments-msg" role="status"></p>
+</form>
+</section>
+<nav class="pager"><a class="next" href="../already-doing-it/"><small>Next →</small>They've Already Been Doing It</a></nav>
+</main>
+<footer>Where reasoning meets the real world.<span class="sig">Owen Corpening · Austin, Texas</span><span class="links"><a href="../../../about/">About</a> · <a href="https://owencorpening.substack.com/">Substack</a> · <a href="https://www.linkedin.com/in/owencorpening/">LinkedIn</a></span></footer>
+<script src="../../../comments.js?v=9907f19fe8" defer></script>
+<script data-goatcounter="https://owensappliedthinking.goatcounter.com/count" data-goatcounter-settings="{&quot;path&quot;:&quot;/writing/vectors/skillsinator-in-a-day/&quot;,&quot;title&quot;:&quot;From cumbersome to shipped: building Skillsinator in a day&quot;}" async src="https://gc.zgo.at/count.v4.js" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+" crossorigin="anonymous"></script>
+<noscript><img class="count" src="https://owensappliedthinking.goatcounter.com/count?p=/writing/vectors/skillsinator-in-a-day/&amp;t=From%20cumbersome%20to%20shipped%3A%20building%20Skillsinator%20in%20a%20day" alt="" width="1" height="1"></noscript>
+</body>
+</html>
