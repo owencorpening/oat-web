@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: https://owensappliedthinking.goatcounter.com; connect-src 'self' https://owensappliedthinking.goatcounter.com; media-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-skUZhls9O+ToHl/9nH/OAHd/tngRiSYIizYLD8hfQRQ=' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: https://owensappliedthinking.goatcounter.com; connect-src 'self' https://owensappliedthinking.goatcounter.com; media-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Owen's Applied Thinking</title>
 <meta name="description" content="Essays by Owen Corpening, a civil engineer (former Texas PE) and software builder, on water, energy and infrastructure at scale, plus free tools.">
@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=2a0d7c89c8">
+<link rel="stylesheet" href="style.css?v=5450af00ea">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 </head>
@@ -24,7 +24,46 @@
 <header><a class="home" href="./"><span class="mark"><img src="brand/oat-mark.png" alt="OAT" width="100" height="40"></span><span class="name">Owen's Applied Thinking</span></a><nav aria-label="Site"><a href="writing/">Writing</a><a href="tools/">Free tools</a><a href="products/">Products</a><a href="about/">About</a></nav></header>
 <main>
 <h1 class="visually-hidden">Owen's Applied Thinking</h1>
-<figure class="hero"><img src="brand/cornerstone.jpg" alt="OAT carved in a granite cornerstone" width="1200" height="800"></figure>
+<figure class="hero" id="cornerstone"><img src="brand/cornerstone.jpg" alt="OAT carved in a granite cornerstone" width="1200" height="800"></figure>
+<script data-oat="cornerstone">(function(){
+function chooseCornerstone(variants, o) {
+  for (const v of variants) if (v.id === o.override) return v;
+  const winter = o.month === 12 || o.month === 1 || (o.month === 2 && o.day <= 28);
+  const pool = variants.filter((v) => (!v.winterOnly || winter) && v.id !== o.last);
+  return pool[Math.floor(o.rand * pool.length)];
+}
+(function swapCornerstone(variants, key) {
+  const fig = document.getElementById('cornerstone');
+  if (!fig) return;
+  const img = fig.querySelector('img');
+  let override = null; let store = null; let last = null;
+  try { override = new URLSearchParams(location.search).get('cornerstone'); } catch (e) { /* no override */ }
+  try { store = window.localStorage; last = store.getItem(key); } catch (e) { store = null; }
+  const now = new Date();
+  const v = chooseCornerstone(variants, { month: now.getMonth() + 1, day: now.getDate(), last, override, rand: Math.random() });
+  if (!v) return;
+  if (store && !variants.some((x) => x.id === override)) { try { store.setItem(key, v.id); } catch (e) { /* private mode */ } }
+  if (v.id === variants[0].id) return;
+  const base = img.getAttribute('src').replace(/[^/]*$/, '');
+  const still = document.createElement('img');
+  for (const [k, val] of [['src', base + v.still], ['alt', img.alt], ['width', '1200'], ['height', '800']]) still.setAttribute(k, val);
+  if (v.video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const video = document.createElement('video');
+    video.muted = true;
+    for (const [k, val] of [['autoplay', ''], ['muted', ''], ['loop', ''], ['playsinline', ''], ['poster', base + v.still], ['width', '1200'], ['height', '800'], ['role', 'img'], ['aria-label', img.alt]]) video.setAttribute(k, val);
+    const source = document.createElement('source');
+    source.setAttribute('src', base + v.video);
+    source.setAttribute('type', 'video/mp4');
+    video.appendChild(source);
+    still.className = 'still';
+    fig.classList.add('hero-motion');
+    fig.replaceChildren(video, still);
+  } else {
+    fig.replaceChildren(still);
+  }
+  fig.dataset.variant = v.id;
+})([{"id":"day","still":"cornerstone.jpg"},{"id":"neon","still":"cornerstone-neon.jpg"},{"id":"spotlight","still":"cornerstone-spotlight.jpg","video":"cornerstone-spotlight.mp4"},{"id":"storm","still":"cornerstone-storm.jpg","video":"cornerstone-storm.mp4"},{"id":"snow","still":"cornerstone-snow.jpg","video":"cornerstone-snow.mp4","winterOnly":true}],"oat-cornerstone");
+})();</script>
 <p class="meta">Where reasoning meets the real world.</p>
 <div class="doors"><ul class="list">
 <li class="has-thumb"><img class="thumb" src="assets/f15b3851906e06c2.jpg" alt="" width="72" height="72" loading="lazy"><div><a href="writing/">Writing</a><p>Water, CNG, Science and Vectors · 30 articles</p></div></li>
