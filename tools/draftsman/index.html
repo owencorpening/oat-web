@@ -5,12 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: https://owensappliedthinking.goatcounter.com; connect-src 'self' https://owensappliedthinking.goatcounter.com; media-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Draftsman · Owen's Applied Thinking</title>
-<meta name="description" content="Draftsman: a free, open-source tool that takes a markdown draft to a publish-ready post, with licensed images, table figures, pull quotes and a carousel.">
+<meta name="description" content="Draftsman: a free, open-source tool that takes a markdown, Word or Google Docs draft to a publish-ready post, with licensed images, figures and pull quotes.">
 <link rel="canonical" href="https://owensappliedthinking.com/tools/draftsman/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Owen's Applied Thinking">
 <meta property="og:title" content="Draftsman · Owen's Applied Thinking">
-<meta property="og:description" content="Draftsman: a free, open-source tool that takes a markdown draft to a publish-ready post, with licensed images, table figures, pull quotes and a carousel.">
+<meta property="og:description" content="Draftsman: a free, open-source tool that takes a markdown, Word or Google Docs draft to a publish-ready post, with licensed images, figures and pull quotes.">
 <meta property="og:url" content="https://owensappliedthinking.com/tools/draftsman/">
 <meta property="og:image" content="https://owensappliedthinking.com/brand/og-default.png">
 <meta property="og:image:width" content="1200">
@@ -27,11 +27,11 @@
 <div class="about">
 <h1>Draftsman</h1>
 <p class="meta">A free, open-source tool by Owen Corpening · First release January 2027</p>
-<p class="lede">Draftsman takes a markdown draft to a publish-ready post. You talk to the AI app you already use, and Draftsman does the layout work: images found, licensed and credited, tables turned into figures, pull quotes picked and styled, figures numbered, weak lists fixed and a carousel built from the summary.</p>
+<p class="lede">Draftsman takes a draft to a publish-ready post: a markdown file, a Word file or a Google Doc. You talk to the AI app you already use, and Draftsman does the layout work: images found, licensed and credited, tables turned into figures, pull quotes picked and styled, figures numbered, weak lists fixed and a carousel built from the summary.</p>
 <h2>What it does</h2>
 <ul>
-<li><strong>Images.</strong> It searches the image sources you turn on, passes a photo only when its license clearly allows commercial use and changes, saves it beside your article with its credit, and keeps a record of where it came from.</li>
-<li><strong>Tables.</strong> It turns a markdown table into a styled image with a numbered caption. If you sign in to Google, the table's data also goes into a new Google Sheet in your own Drive, and the image links to it.</li>
+<li><strong>Images.</strong> It searches the image sources you turn on, passes a photo only when its license clearly allows commercial use and changes, puts it in your article with its credit, and keeps a record of where it came from.</li>
+<li><strong>Tables.</strong> It turns a table into a styled image with a numbered caption. If you sign in to Google, the table's data also goes into a new Google Sheet in your own Drive, and the image links to it.</li>
 <li><strong>Pull quotes, figures and lists.</strong> It styles pull quotes taken word for word from your article, keeps figure numbers in order, and finds lists that would read better as a table or a paragraph.</li>
 <li><strong>Carousels.</strong> It builds a LinkedIn-sized slide deck and PDF from the article's summary.</li>
 </ul>
@@ -39,7 +39,7 @@
 <h2>How it runs</h2>
 <p>Draftsman is a local MCP server: it runs on your own computer, inside AI apps such as VS Code, Claude Code, Claude Desktop or Cursor. It calls no AI model of its own and has no server of its own. It sends nothing to me.</p>
 <h2>Google sign-in</h2>
-<p>Signing in to Google is optional and only needed to link table images to sheets. Draftsman asks for one permission, to see, edit, create and delete only the Google Drive files it creates, and nothing else in your Drive. Without it you get the table image alone.</p>
+<p>Signing in to Google is optional. You need it to work on a Google Doc, and to link table images to sheets; markdown and Word files need no sign-in. To open a Doc, you pick it in Google's own file picker, and Draftsman can open only the Docs you pick there. It asks for one permission, which covers only the Docs you pick and the files it creates, and nothing else in your Drive.</p>
 <p><a href="privacy/">Privacy policy</a> · <a href="https://github.com/owencorpening/Draftsman">Source code (MIT)</a> · <a href="https://github.com/owencorpening/Draftsman/issues">Contact</a></p>
 </div>
 </main>
