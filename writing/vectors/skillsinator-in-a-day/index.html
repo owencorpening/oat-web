@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://owensappliedthinking.com/writing/vectors/skillsinator-in-a-day/">
 <meta property="og:image" content="https://owensappliedthinking.com/assets/10e94c155ad7e923.gif">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../../style.css?v=a1272b6f0b">
+<link rel="stylesheet" href="../../../style.css?v=ab1dc1fff1">
 <link rel="icon" type="image/png" sizes="32x32" href="../../../brand/favicon-32.png">
 <link rel="apple-touch-icon" href="../../../brand/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"From cumbersome to shipped: building Skillsinator in a day","datePublished":"2026-12-16","author":{"@type":"Person","name":"Owen Corpening","url":"https://owensappliedthinking.com/about/"},"publisher":{"@type":"Person","name":"Owen Corpening"},"mainEntityOfPage":"https://owensappliedthinking.com/writing/vectors/skillsinator-in-a-day/","image":"https://owensappliedthinking.com/assets/10e94c155ad7e923.gif","description":"Installing a Claude skill was all totally cumbersome, so I built Skillsinator in a day: a skill and a VS Code extension that find, review and install skills, including into claude.ai."}</script>
@@ -33,7 +33,7 @@
 <p>I tried to install a Claude skill, Impeccable, a design skill by Paul Bakaus. Installing it meant opening a terminal and typing <code>npx skills add pbakaus/impeccable --skill impeccable --agent claude-code -g</code>, after working out what a project folder was, whether I had a <code>.claude/skills</code> folder, and what <code>-g</code> meant. I asked Claude for baby steps and got them, but my verdict was: <em><strong>all totally cumbersome</strong></em>.</p>
 <p>So I asked the obvious next question. Is there a market for a wizard to help with this? Something like the old Microsoft installers: Next, Next, Next, Finish.</p>
 <figure>
-  <img src="../../../assets/10e94c155ad7e923.gif" width="700" alt="A claude.ai chat: typing /skillsinator, searching for Impeccable, picking it from a list, reviewing its scripts, saving it, and seeing it listed as New under Skills" height="394">
+  <a class="full-size" href="../../../assets/10e94c155ad7e923.gif"><img src="../../../assets/10e94c155ad7e923.gif" width="700" alt="A claude.ai chat: typing /skillsinator, searching for Impeccable, picking it from a list, reviewing its scripts, saving it, and seeing it listed as New under Skills" height="394"><span class="visually-hidden"> Open full-size image</span></a>
   <figcaption>The finished tool: Skillsinator finding, reviewing and saving a skill in one claude.ai chat.</figcaption>
 </figure><h2>A young ecosystem that grew fast</h2>
 <p>Skills launched in October 2025 and became an open standard used by more than 70 AI tools. Vercel’s skills.sh directory passed a million of them in seven months (<a href="https://vercel.com/blog/state-of-agent-skills">Vercel</a>), but most get almost no use, and in August 2026 researchers found trojanized skills that had reached 1.7 million installs (<a href="https://ecosistemastartup.com/vercel-skills-sh-alcanza-1-millon-de-agent-skills/">Ecosistema Startup</a>). Finding a good skill is hard, and installing one blind is risky.</p>
@@ -48,7 +48,7 @@
 <h2>The proof: Impeccable, installed from a chat</h2>
 <p>Before building anything for claude.ai, Claude and I tried a claude.ai install by hand with Impeccable. In one chat, Claude downloaded Impeccable from Paul Bakaus’s GitHub repo, read its scripts (one downloads an extra program when Impeccable runs, which is worth knowing before you install), and packaged Impeccable as a file. I saved that file from the chat, and in a new chat Impeccable worked.</p>
 <figure>
-  <img src="../../../assets/2e33f467ea7cf8a2.png" width="700" alt="claude.ai's Explore page, Plugins tab, filtered to Skills: under Your plugins, Impeccable and Skillsinator are listed with a New tag" height="378">
+  <a class="full-size" href="../../../assets/2e33f467ea7cf8a2.png"><img src="../../../assets/2e33f467ea7cf8a2.png" width="700" alt="claude.ai's Explore page, Plugins tab, filtered to Skills: under Your plugins, Impeccable and Skillsinator are listed with a New tag" height="378"><span class="visually-hidden"> Open full-size image</span></a>
   <figcaption>Where to find your skills in claude.ai: Explore, then Plugins, then Skills.</figcaption>
 </figure><p>That test settled the design: Skillsinator got a claude.ai mode that does those same steps for you.</p>
 <h2>Where Skillsinator stands</h2>
@@ -65,7 +65,7 @@
 <li><strong>OAT Skillsinator for VS Code:</strong> search “OAT Skillsinator” in the Extensions view, or get it from the <a href="https://marketplace.visualstudio.com/items?itemName=owencorpening.oat-skillsinator">VS Code Marketplace</a> or <a href="https://open-vsx.org/extension/owencorpening/oat-skillsinator">Open VSX</a> for VSCodium, Cursor and Windsurf.</li>
 </ul>
 <figure>
-  <img src="../../../assets/1326fefad2171c3c.gif" width="700" alt="claude.ai's Explore page: Add, Upload plugin, skillsinator.zip chosen, Upload, and the message that Skillsinator is added and ready to use" height="394">
+  <a class="full-size" href="../../../assets/1326fefad2171c3c.gif"><img src="../../../assets/1326fefad2171c3c.gif" width="700" alt="claude.ai's Explore page: Add, Upload plugin, skillsinator.zip chosen, Upload, and the message that Skillsinator is added and ready to use" height="394"><span class="visually-hidden"> Open full-size image</span></a>
   <figcaption>Adding Skillsinator to claude.ai: Explore, Plugins, Add, Upload plugin.</figcaption>
 </figure><p>Whatever you install with them, read what a skill does before you let it run.</p>
 <img src="../../../assets/4d4b7dcc4f4e4733.png" width="400" style="display:block" alt="Owen's Applied Thinking" height="267"><p><em>If my work is useful to you, you can <a href="https://buymeacoffee.com/owencorpening">buy me a coffee</a>.</em></p>
