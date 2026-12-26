@@ -5,12 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: https://owensappliedthinking.goatcounter.com; connect-src 'self' https://owensappliedthinking.goatcounter.com; media-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Search Grid &amp; Recency Filter for YouTube · Owen's Applied Thinking</title>
-<meta name="description" content="Free Chrome extension: YouTube™ search results as a grid you size, plus a recency filter that hides videos older than the days you choose.">
+<meta name="description" content="Free Chrome extension: YouTube™ search results as a grid you size. Hide old videos, filter by length and views, and sort by newest or most viewed.">
 <link rel="canonical" href="https://owensappliedthinking.com/tools/search-grid/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Owen's Applied Thinking">
 <meta property="og:title" content="Search Grid &amp; Recency Filter for YouTube · Owen's Applied Thinking">
-<meta property="og:description" content="Free Chrome extension: YouTube™ search results as a grid you size, plus a recency filter that hides videos older than the days you choose.">
+<meta property="og:description" content="Free Chrome extension: YouTube™ search results as a grid you size. Hide old videos, filter by length and views, and sort by newest or most viewed.">
 <meta property="og:url" content="https://owensappliedthinking.com/tools/search-grid/">
 <meta property="og:image" content="https://owensappliedthinking.com/brand/search-grid-og.png">
 <meta property="og:image:width" content="1200">
@@ -27,19 +27,31 @@
 <div class="about">
 <h1>Search Grid &amp; Recency Filter for YouTube™</h1>
 <p class="meta">Free Chrome extension</p>
-<p class="lede">Search results on YouTube come as one long list. This extension lays them out as a grid instead, and can hide videos older than a number of days you choose.</p>
+<p class="lede">Search results on YouTube come as one long list. This extension lays them out as a grid instead. It can also hide old videos, sort the results, and filter them by length and views.</p>
 <p><a class="cta" href="https://chromewebstore.google.com/detail/search-grid-recency-filte/ljghjhddjnnnjmaakpimcbidjckddgdf">Add to Chrome</a></p>
 <h2>What it does</h2>
 <ul>
 <li><strong>Grid view for search results.</strong> Pick a card width; the number of columns follows your window size.</li>
-<li><strong>Recency filter.</strong> Hide videos older than a number of days you choose, on search results and on the home page. Off until you turn it on.</li>
-<li><strong>Hide a video.</strong> Click Hide on any video card to stop seeing that video. The popup shows how many you've hidden, and "Unhide all" brings them back.</li>
+<li><strong>Recency filter.</strong> A row above the search results has Any, Hour, Day, Week, Month and Year. One click hides anything older. The row says how many videos are hidden and can show them again. The popup takes any other number of days.</li>
+<li><strong>Newer than, or a range.</strong> Hide videos newer than an age too, or set both for a range such as 1 week to 1 year old.</li>
+<li><strong>Length and views.</strong> Keep only videos longer or shorter than a number of minutes, or with at least so many views.</li>
+<li><strong>Hide past live streams.</strong> Streams that are live now or upcoming stay, and so do premieres.</li>
+<li><strong>Newest first, or most viewed.</strong> Sort the search results loaded so far. More are sorted in as they load.</li>
+<li><strong>Hide Shorts and suggestion rows.</strong> Take Shorts, and rows such as "People also watched", out of search results.</li>
+<li><strong>Hide a video or a channel.</strong> Click Hide on a video to stop seeing it, or Hide channel to stop seeing everything from its channel. The popup brings them back.</li>
 </ul>
-<p>Click the toolbar icon, set the card width and the number of days, and press Save. Changes apply right away.</p>
+<p>The age, length, views and past stream filters work on search results, the home page and channel pages. All the filters and sorting are off until you turn them on.</p>
+<p>The row above the results applies at once. For the other settings, click the toolbar icon, make your change and press Save. You don't need to reload the page.</p>
 <h2>Install</h2>
 <p>Get it free from the <a href="https://chromewebstore.google.com/detail/search-grid-recency-filte/ljghjhddjnnnjmaakpimcbidjckddgdf">Chrome Web Store</a>. Developers can also <a href="https://github.com/owencorpening/oat-searchgrid">build from source on GitHub</a> by following the README there.</p>
 <h2>Limits</h2>
-<p>The recency filter reads YouTube's English date text, so it works when YouTube is set to English. Videos with no date, such as live streams and Shorts shelves, are always shown.</p>
+<ul>
+<li><strong>Languages.</strong> The age, views and past stream filters and the sorting read YouTube's own text, so they work when YouTube is in English (US, British or Indian), Spanish, Portuguese, French, German, Hindi, Japanese or Indonesian. In any other language they leave every video alone. The length filter works in any language. The extension's own buttons and popup are in English.</li>
+<li><strong>Loaded results only.</strong> It filters and sorts what YouTube has loaded and doesn't fetch more, so a short limit such as Hour can leave few videos until you scroll.</li>
+<li><strong>Rounded numbers.</strong> YouTube rounds ages and view counts, so the filters are approximate: "1 year ago" can be almost two years.</li>
+<li><strong>Videos that show nothing to read.</strong> A video with no date, length or view count isn't hidden by that filter. Streams that are live now, upcoming videos and Shorts rows show no date.</li>
+<li><strong>Keyboard and screen readers.</strong> Sorting changes only what you see. The Tab key and screen readers keep YouTube's order.</li>
+</ul>
 <h2>Support</h2>
 <p>Found a bug or have a question? <a href="https://github.com/owencorpening/oat-searchgrid/issues">Open an issue on GitHub</a>. It's a free side project, so replies may take a few days.</p>
 <p class="support">If Search Grid is useful to you, you can <a href="https://buymeacoffee.com/owencorpening">buy me a coffee</a>.</p>
