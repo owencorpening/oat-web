@@ -96,6 +96,12 @@ main>*:nth-child(3){animation-delay:.16s}
 .about .elsewhere a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:6px;background:var(--band);color:var(--granite);text-decoration:none;box-shadow:0 3px 0 var(--edge)}
 .about .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 1.25rem;border:2px solid var(--brass);border-radius:6px;background:var(--band);color:var(--granite);text-decoration:none;font:600 1rem/1 system-ui,sans-serif;box-shadow:0 3px 0 var(--edge)}
 .about .cta:hover{background:var(--press)}
+.about .thanks{display:none;padding:.75rem 1rem;border-left:4px solid var(--brass);background:var(--band)}
+.about .thanks:target{display:block}
+.about .reasons{list-style:none;padding:0;display:grid;gap:.75rem;max-width:22rem}
+.about .reasons a{display:flex;align-items:center;min-height:48px;padding:0 1.25rem;border:1px solid var(--line);border-radius:6px;background:var(--band);color:var(--granite);text-decoration:none;font:600 1rem/1.2 system-ui,sans-serif;box-shadow:0 3px 0 var(--edge)}
+.about .reasons a:hover{background:var(--press);border-color:var(--brass)}
+.about .reasons a:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 .about .cta:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 .about .elsewhere a:hover{border-color:var(--brass);box-shadow:0 3px 0 var(--edge),0 6px 16px var(--glow)}
 .about .elsewhere a:active{transform:translateY(3px);box-shadow:0 0 0 var(--edge);background:var(--press)}
